@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: capi
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+      POSTGRES_DB: capi
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capi"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://capi:${DB_PASSWORD}@db:5432/capi
+      SECRET_KEY: ${SECRET_KEY:?Define SECRET_KEY en el archivo .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["https://capi.bonofreproyectos.cl","capacitor://localhost","http://localhost"]}
+      CAMARA_URL: http://camara:8080
+      GRABACIONES_DIR: /grabaciones
+    volumes:
+      - ${GRABACIONES_DIR:-./grabaciones}:/grabaciones
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Solo escucha en el propio servidor: desde afuera se entra por el túnel de Cloudflare
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-8001}:8000"
+
+  # Cámara de seguridad (antes jarvis): detecta movimiento y graba. No se publica hacia afuera:
+  # la API de Capi le pide la imagen por la red interna y le pone el login encima.
+  camara:
+    build: ./camara
+    restart: unless-stopped
+    devices:
+      - ${VIDEO_DEVICE:-/dev/video0}:/dev/video0
+    environment:
+      DATABASE_URL: postgresql://capi:${DB_PASSWORD}@db:5432/capi
+      RETENCION_DIAS: ${RETENCION_DIAS:-30}
+      TZ: UTC
+    volumes:
+      - ${GRABACIONES_DIR:-./grabaciones}:/grabaciones
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+
+volumes:
+  datos:

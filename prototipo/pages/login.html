@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Capi Hogar</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="hero" aria-label="Información de la plataforma">
+        <div class="brand">
+          <span class="brand-mark">C</span>
+          <span>Capi Hogar</span>
+        </div>
+
+        <div class="hero-copy">
+          <span class="eyebrow">Inventario Familiar</span>
+          <h1>Familia Onofre Madariaga</h1>
+          <p>
+            Lleva el control de las compras, los productos de casa, lo que hace falta y predicción en un solo lugar.
+          </p>
+
+          <div class="stats" aria-label="Estadísticas de la plataforma">
+            <div class="metric">
+              <strong>Un solo lugar</strong>
+              <span>Para organizar las compras</span>
+            </div>
+            <div class="metric">
+              <strong>En familia</strong>
+              <span>Todos pueden deben colaborar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Resumen del control familiar">
+          <div>
+            <strong>Todo bajo control</strong>
+            <small>Inventario y compras de la familia, sin complicaciones.</small>
+          </div>
+          <div class="home-icon" aria-hidden="true">C</div>
+        </div>
+      </section>
+
+      <section class="form-panel" aria-label="Formulario de inicio de sesión">
+        <div class="login-card">
+          <h2>Iniciar sesión</h2>
+          <div class="subtitle">Ingresa para ver y actualizar el inventario de casa.</div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <div class="input-wrap">
+                <input id="email" name="email" type="email" placeholder="nombre@correo.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Contraseña</label>
+              <div class="input-wrap">
+                <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+                <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <label class="checkbox">
+                <input type="checkbox" name="remember" />
+                <span>Recordarme</span>
+              </label>
+              <span class="login-note">Acceso familiar</span>
+            </div>
+
+            <button class="submit-btn" type="submit">Entrar al inventario</button>
+            <div class="status" id="status" aria-live="polite"></div>
+          </form>
+
+          <div class="signup">
+            <span class="prototype-note">Vista previa · La cuenta se configurará al conectar el servidor familiar.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../scripts/login.js"></script>
+  </body>
+</html>
